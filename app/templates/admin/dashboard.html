@@ -1,86 +1,10 @@
-// Generates the admin dashboard HTML (data-driven via separate JS file)
-
-export function renderLogin(error?: string): string {
-  return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسجيل الدخول | ByteEgypt Admin</title>
-  <link rel="icon" href="/static/logo.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { font-family: 'Cairo', sans-serif; background: radial-gradient(circle at 20% 10%, #1e2a5c 0%, #05081f 50%, #000 100%); min-height: 100vh; }
-    .login-card { backdrop-filter: blur(20px); }
-    .gradient-text { background: linear-gradient(135deg, #8b5cf6, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  </style>
-</head>
-<body class="flex items-center justify-center p-4">
-  <div class="login-card w-full max-w-md bg-white/5 border border-white/10 rounded-3xl p-8 shadow-2xl">
-    <div class="text-center mb-8">
-      <img src="/static/logo.svg" alt="ByteEgypt" class="w-20 h-20 mx-auto mb-4 rounded-2xl" />
-      <h1 class="text-3xl font-black text-white mb-2">
-        لوحة التحكم <span class="gradient-text">ByteEgypt</span>
-      </h1>
-      <p class="text-gray-400 text-sm">سجل دخولك للتحكم في الموقع</p>
-    </div>
-
-    ${error ? `
-    <div class="mb-4 bg-red-500/20 border border-red-500/40 text-red-200 rounded-lg px-4 py-3 text-sm">
-      <i class="fa-solid fa-circle-exclamation"></i> ${error}
-    </div>` : ''}
-
-    <form method="POST" action="/admin/login" class="space-y-4">
-      <div>
-        <label class="block text-gray-300 text-sm mb-2 font-bold">اسم المستخدم</label>
-        <div class="relative">
-          <i class="fa-solid fa-user absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-          <input type="text" name="username" required autocomplete="username"
-                 class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 pr-10 text-white focus:outline-none focus:border-purple-400 transition"
-                 placeholder="admin" />
-        </div>
-      </div>
-      <div>
-        <label class="block text-gray-300 text-sm mb-2 font-bold">كلمة المرور</label>
-        <div class="relative">
-          <i class="fa-solid fa-lock absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-          <input type="password" name="password" required autocomplete="current-password"
-                 class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 pr-10 text-white focus:outline-none focus:border-purple-400 transition"
-                 placeholder="••••••••" />
-        </div>
-      </div>
-      <button type="submit"
-              class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-xl py-3 transition shadow-lg">
-        <i class="fa-solid fa-arrow-left-to-bracket ml-2"></i> دخول
-      </button>
-    </form>
-
-    <div class="mt-6 text-center">
-      <a href="/" class="text-gray-400 hover:text-white text-sm transition">
-        <i class="fa-solid fa-arrow-right"></i> العودة للموقع
-      </a>
-    </div>
-
-    <div class="mt-8 pt-6 border-t border-white/10 text-center">
-      <p class="text-xs text-gray-500">
-        <i class="fa-solid fa-code"></i> egybyte by <span class="text-purple-400 font-bold">Yousef Khames</span>
-      </p>
-    </div>
-  </div>
-</body>
-</html>`
-}
-
-export function renderDashboard(username: string): string {
-  return `<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوحة التحكم | ByteEgypt Admin</title>
-  <link rel="icon" href="/static/logo.svg" />
+  <link rel="icon" href="{{ url_for('static', filename='community-logo.png') }}" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -93,7 +17,7 @@ export function renderDashboard(username: string): string {
       }
     }
   </script>
-  <link rel="stylesheet" href="/static/admin.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}" />
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans">
   <div class="flex min-h-screen">
@@ -101,7 +25,7 @@ export function renderDashboard(username: string): string {
     <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-40 w-72 bg-slate-900/95 backdrop-blur border-l border-slate-800 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform">
       <div class="p-6 border-b border-slate-800">
         <div class="flex items-center gap-3">
-          <img src="/static/logo.svg" class="w-12 h-12 rounded-xl" alt="logo" />
+          <img src="{{ url_for('static', filename='community-logo.png') }}" class="w-12 h-12 rounded-xl object-cover" alt="logo" />
           <div>
             <h1 class="font-black text-lg leading-tight">ByteEgypt</h1>
             <p class="text-xs text-slate-400">لوحة التحكم</p>
@@ -129,7 +53,7 @@ export function renderDashboard(username: string): string {
       <div class="p-4 border-t border-slate-800 space-y-2">
         <div class="flex items-center gap-2 px-3 py-2 text-sm">
           <i class="fa-solid fa-user-circle text-purple-400"></i>
-          <span class="text-slate-300">${username}</span>
+          <span class="text-slate-300">{{ username }}</span>
         </div>
         <a href="/" target="_blank" class="flex items-center gap-2 px-3 py-2 text-sm rounded-lg hover:bg-slate-800 transition">
           <i class="fa-solid fa-eye text-blue-400 w-5"></i>
@@ -186,7 +110,6 @@ export function renderDashboard(username: string): string {
     </div>
   </div>
 
-  <script src="/static/admin.js"></script>
+  <script src="{{ url_for('static', filename='admin.js') }}"></script>
 </body>
-</html>`
-}
+</html>
